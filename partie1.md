@@ -5,7 +5,7 @@ Première série d'exercice pour prendre en main les LLM, découvrir de nouveaux
 
 ## A.1. Préliminaire
 
-comprendre l'unité de base des LLM: le token
+Comprendre l'unité de base des LLM: le token
 
 Lien: [Tokenizer Playground](https://huggingface.co/spaces/Xenova/the-tokenizer-playground)
 
@@ -43,7 +43,7 @@ Quelques recherches basiques (n'hésitez pas vous écarter des propositions et p
 
 ➡️ Tester avec le comparateur du gouvernement... Pour comparer les résultats et les consommations (mais il ne tient pas bien la charge...)
 
-➡️ Plus on cherche des informations précises/spécifiques, plus on a besoin d'un *gros* modèle (# param <span style="font-size: 24px;">&prop;</span> mémoire paramétrique)
+➡️ Plus on cherche des informations précises/spécifiques, plus on a besoin d'un <em>gros</em> modèle (# param <span style="font-size: 24px;">&prop;</span> mémoire paramétrique)
 </div>
 
 ### 2.b. Dialogue & réinitialisation du dialogue

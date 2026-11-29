@@ -43,14 +43,14 @@ Quelques recherches basiques (n'hésitez pas vous écarter des propositions et p
 <li> Dans Powerpoint, comment faire une animation ? </li>
 <li> Quelles sont les bases du format FASTA? </li>
 <li> Quelles sont les usages de la loi binomiale négative? / What are the applications of the negative binomial distribution?</li>
-<li>Qui a écrit petit pays? </li>
+<li>Qui a écrit Petit Pays? </li>
 </ul>
 
 ➡️ Vous pouvez comparer le fait de poser les questions en Français ou en anglais
 <BR>
 ➡️ Tester avec le comparateur du gouvernement... Pour comparer les résultats et les consommations (mais il ne tient pas bien la charge... Vous pouvez utiliser les outils Ragarenn/Huggingface et changer de modèles)
 <BR>
-➡️ Plus on cherche des informations précises/spécifiques, plus on a besoin d'un *gros* modèle (# param <span style="font-size: 24px;">&prop;</span> mémoire paramétrique)
+➡️ Plus on cherche des informations précises/spécifiques, plus on a besoin d'un <em>gros</em> modèle (# param <span style="font-size: 24px;">&prop;</span> mémoire paramétrique)
 </div>
 
 ### 2.b. Dialogue & réinitialisation du dialogue
@@ -83,7 +83,7 @@ Travaillons sur des exemples d'intérêt croissant: il notamment est très inté
 <ul>
 <li> Traduire en anglais : les LLM maximisent la vraisemblance mais n'ont pas de notion de véracité. </li>
 <li> Traduire en anglais: il pleut des cordes</li>
-<li> Traduire le fichier suivant en anglais en conservant le format latex <a href="https://github.com/vguigue/LLM-26/blob/main/ressources/reco.tex"> Lien vers reco.tex</a>. Si vous ne connaissez pas Latex, vous pouvez maintenant tenter de traduire un fichier Word issu de votre ordinateur. </li>
+<li> Traduire le fichier suivant en anglais en conservant le format latex <a href="https://github.com/vguigue/LLM-26/blob/main/ressources/reco.tex"> Lien vers reco.tex</a>. Si vous ne connaissez pas Latex, vous pouvez maintenant tenter de traduire un fichier Word (de préférence non confidentiel) issu de votre ordinateur. </li>
 </ul>
 
 ➡️ Jouer dans votre domaine, avec un vocabulaire technique susceptible de prendre en défaut le LLM <BR>
@@ -93,7 +93,7 @@ Travaillons sur des exemples d'intérêt croissant: il notamment est très inté
 
 ### 2.d Modèles connectés vs déconnectés
 
-Faire la part des choses entre la mémoire paramétrique et les capacités d'analyse des LLM: toujours réfléchir à l'origine des informations qui vous sont fournies
+Faire la part des choses entre la mémoire paramétrique et les capacités d'analyse des LLM: toujours réfléchir à l'origine des informations qui vous sont fournies: il faudra toujours distinguer: (1) la restitution mémoriel; (2) l'extraction d'information; (3) l'extraction avec une phase de vérification
 
 <div class="ex-box">
 

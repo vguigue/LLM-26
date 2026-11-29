@@ -1,7 +1,15 @@
-url: 'https://vguigue.github.io/LLM-26/' # your main domain
+url: 'https://vguigue.github.io' # domaine principal
+baseurl: '/LLM-26'              # site enfant (project page)
 show_downloads: true
-baseurl: ''
+title: "Tutoriel sur les modèles de langue"
 plugins:
-- jekyll-remote-theme 
-remote_theme: pages-themes/cayman
-title: "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Tutoriel sur les modèles de langue"
+- jekyll-seo-tag
+- jekyll-optional-front-matter
+- jekyll-default-layout
+- jekyll-titles-from-headings
+- jekyll-relative-links
+- jekyll-readme-index
+exclude:
+- Gemfile
+- Gemfile.lock
+- README-dev.md
