@@ -4,6 +4,12 @@
 
 
 
+Supports du séminaire SFDS:
+1. Introduction aux modèles de langue [lien](cours/SFDS-1-modeles-langue.pdf)
+2. Limites et usages des LLM [lien](cours/SFDS-2-limites-usages.pdf)
+3. Réflexions éthiques [lien](cours/SFDS-3-ethique.pdf)
+4. Tests [lien](cours/SFDS-4-tests.pdf)
+
 Support: 
 1. Intorduction générale sur le machine learning et les modèles de langage [lien](cours/GIPE-1-modeles-langue-26.pdf)
 2. Usages des LLM [lien](cours/GIPE-2-taches-usages-26.pdf)
@@ -32,9 +38,13 @@ Support:
     - **ATTENTION:** il faut commencer à taper une requête pour voir l'écran de connexion apparaitre.
 - **Claude**: le modèle d'Anthropic [lien](https://claude.ai/)
     - le chatbot qui monte. Des initiatives du coté de l'éthique + l'état de l'art pour le codage informatique.
-- **perplexity**: une alternative à chatGPT [lien](https://www.perplexity.ai/)
-- **mistal**: le chat, réputé champion français [lien](https://chat.mistral.ai/)
-- **meta/facebook**: [lien](https://www.meta.ai/)
+- **Perplexity**: une alternative à chatGPT [lien](https://www.perplexity.ai/)
+- **Mistal**: le chat, réputé champion français [lien](https://chat.mistral.ai/)
+- **Meta/Facebook**: [lien](https://www.meta.ai/)
+
+Deux modèles chinois, très performants mais présentant un alignement différent
+- **DeepSeek** [lien](chat.deepseek.com) 
+- **Qwen** [lien](chat.qwen.ai)
 
 Les sites de comparaison directe de modèles:
 
@@ -47,6 +57,10 @@ Les LLM en mode RAG, pour dialoguer avec des documents:
 
 - **NotebookLM**: [lien](https://notebooklm.google.com/)
 
+Les LLM agentiques, capables d'agir (lire/écrire des fichiers, exécuter du code, enchaîner des tâches):
+
+- **opencode**: agent de codage open source, utilisable dans le terminal [lien](https://opencode.ai/)
+- **Gemini CLI (Google)** : open source, avec un quota gratuit généreux via un simple compte Google. C'est probablement le plus simple pour un tuto. [lien](https://geminicli.com/)
 
 
 
@@ -69,7 +83,8 @@ Fléchage spécifique des exercices à faire en priorité (=30-40 minutes): A.1;
 
 ## B. Exercices orientés recherche: création de contenus
 
-Fléchage spécifique des exercices à faire en priorité (=15 minutes): 1.a; 1.c; B.3
+Fléchage spécifique des exercices à faire en priorité (=20-30 minutes): 1.a; 1.b; 2.b (étapes 1-2); 3.a; 4.a <BR>
+Avec un agent (opencode), pour aller plus loin: 1.d; 2.b (étape 3); 3.d
 
 [Quelques questions de recherche](partierecherche)
 
@@ -81,7 +96,8 @@ Fléchage spécifique des exercices à faire en priorité (=30-40 minutes): 2.b;
 
 ## D. Exercice de codage
 
-Fléchage spécifique des exercices à faire en priorité (=30-40 minutes): 1.a
+Fléchage spécifique des exercices à faire en priorité (=30-40 minutes): 1.a; 2.a; 2.b; 4.a <BR>
+Avec un agent (opencode), pour aller plus loin: 3.a; 3.c; 4.c
 
 [Codage avec des LLM](partieCode)
 
