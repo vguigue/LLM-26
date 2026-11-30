@@ -9,7 +9,7 @@ Cette session suit la seconde partie du séminaire : on y retrouve les **trois o
 |---|---|---|---|
 | Exemples | chatGPT/Claude/Mistral *sans* recherche web | consensus, scopus.ai, elicit, perplexity, NotebookLM | modes *Deep Research*, **opencode**, Gemini CLI |
 | Risque principal | **invention** (longue traîne) | **mauvais ciblage** de la requête | rapport trop lisse, réserves ignorées |
-| Exercices | B.1.a, B.1.b, B.2.a | B.1.c | B.1.d, B.2.b–d, B.3.d |
+| Exercices | B.1.a, B.1.b, B.2.a | B.1.c, B.2.e | B.1.d, B.2.b–d, B.3.d |
 
 <BR>
 
@@ -24,6 +24,24 @@ curl -fsSL https://opencode.ai/install | bash
 mkdir atelier-biblio && cd atelier-biblio     # TOUJOURS travailler dans un dossier dédié
 opencode                                       # interface interactive
 </pre>
+
+Installation et lancement (Windows, via PowerShell et npm) :
+<pre>
+winget install OpenJS.NodeJS.LTS      # installe Node.js + npm, puis FERMER et ROUVRIR PowerShell
+node -v ; npm -v                      # vérifier que les deux commandes répondent
+npm install -g opencode-ai            # installe opencode (pas besoin de droits administrateur)
+mkdir atelier-biblio ; cd atelier-biblio
+opencode
+</pre>
+<ul>
+<li>Sans <tt>winget</tt> : télécharger l'installeur <i>LTS</i> sur <a href="https://nodejs.org/">nodejs.org</a>.</li>
+<li>Message « <i>l'exécution de scripts est désactivée sur ce système</i> » (sur <tt>npm.ps1</tt> ou <tt>opencode.ps1</tt>) : taper <tt>Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned</tt>, accepter, puis relancer PowerShell.</li>
+<li><tt>opencode</tt> n'est pas reconnu : rouvrir le terminal; sinon vérifier que le dossier donné par <tt>npm config get prefix</tt> est bien dans le PATH.</li>
+<li>Utiliser de préférence <i>Windows Terminal</i> (meilleur affichage de l'interface). Mise à jour : <tt>npm install -g opencode-ai@latest</tt>.</li>
+<li>Dans PowerShell (5.1), enchaîner les commandes avec <tt>;</tt> et non <tt>&&</tt>.</li>
+</ul>
+
+Ensuite, quel que soit le système :
 <ul>
 <li>Dans l'interface, taper <tt>/models</tt> et choisir un modèle dont le nom se termine par <tt>-free</tt> (gratuit, sans compte). La liste change régulièrement : <tt>opencode models</tt> l'affiche.</li>
 <li>L'agent demande une autorisation avant d'écrire un fichier, de lancer une commande ou d'aller sur le web : <b>lisez ce qu'il propose avant d'accepter</b>.</li>
@@ -91,7 +109,7 @@ Poser la <b>même question</b> avec <b>trois vocabulaires différents</b> pour u
 
 ➡️ Combien de références sont communes aux trois listes? Les résultats viennent-ils d'une seule communauté?<BR>
 ➡️ Distinguer deux propriétés : (1) l'outil trouve-t-il les <b>bons articles</b>? (2) extrait-il les <b>bonnes informations</b> de ces articles? On a régulièrement la seconde sans la première.<BR>
-➡️ La plupart des échecs du RAG sont des échecs de <b>recherche</b>, pas de génération. On reviendra sur l'extraction avec NotebookLM dans la partie C.
+➡️ La plupart des échecs du RAG sont des échecs de <b>recherche</b>, pas de génération. On isole l'extraction en 2.e (corpus choisi à la main, format NotebookLM), et on y reviendra dans la <a href="partiedoc">partie C</a>.
 </div>
 
 ### 1.d [agent] Vérifier une bibliographie avec un agent
@@ -229,6 +247,44 @@ Soigner le prompt :
 ➡️ Absence de résultat ≠ absence de travaux : le sujet est peut-être traité avec le vocabulaire d'une autre communauté (retour à 1.c).
 </div>
 
+### 2.e Dialoguer avec ses sources (format NotebookLM)
+
+Une fois les bons articles trouvés, reste à les **lire et les comprendre**. Ici, on inverse la logique de 1.c : c'est **vous** qui choisissez les sources, l'outil ne cherche plus, il lit. Le risque de mauvais ciblage disparaît; reste celui de l'**extraction** : réponses qui débordent du corpus, citations approximatives, nuances aplaties.
+
+Outils : [NotebookLM](https://notebooklm.google.com/) (compte Google), à défaut un *Projet* Claude ou chatGPT avec les PDF joints.
+
+<div class="ex-box">
+<b>Étape 1, choisir les sources</b> : 1 à 5 articles sur un sujet <b>précis</b> (une question, pas un domaine), dont idéalement un que vous connaissez très bien. Par exemple :
+<ul>
+<li>plusieurs méthodes concurrentes pour un même problème. En prédiction conforme : <i>Distribution-Free Predictive Inference for Regression</i> (Lei et al., JASA 2018), <i>Conformalized Quantile Regression</i> (Romano et al., NeurIPS 2019), <i>Predictive inference with the jackknife+</i> (Barber et al., Ann. Stat. 2021)</li>
+<li>un article fondateur + 2 articles récents qui l'étendent ou le contestent</li>
+<li>les articles clés retenus en 2.b ou 2.d</li>
+<li>[Votre sujet : 2 à 5 articles que vous devriez lire en détail depuis longtemps...]</li>
+</ul>
+
+<b>Étape 2, dialoguer</b> : enchaîner les questions, du plus simple au plus exigeant.
+<ul>
+<li><b>Comprendre</b> : Pour chaque article, quelle est la question posée, les données, la méthode, le résultat principal? Explique [une notion clé] comme à un doctorant d'un autre domaine.</li>
+<li><b>Questionner</b> : Quelles hypothèses sont nécessaires pour que le résultat tienne? Quelles limites les auteurs reconnaissent-ils? Que se passe-t-il si [une hypothèse] n'est pas vérifiée?</li>
+<li><b>Comparer</b> : Construis un tableau comparatif des articles : question, hypothèses, données, garanties théoriques, coût de calcul, limites. Les articles utilisent-ils les mêmes définitions? Sur quels points se contredisent-ils?</li>
+<li><b>Se situer</b> : Pour mon problème [décrire en 3 lignes], quelle approche est la plus adaptée, et pourquoi?</li>
+</ul>
+
+<b>Étape 3, éprouver l'outil</b> :
+<ul>
+<li>Poser une question dont vous <b>connaissez la réponse</b> (sur l'article que vous maîtrisez) : la réponse est-elle exacte et complète?</li>
+<li>Poser une question <b>hors corpus</b> (un résultat, un auteur ou une méthode absents des sources) : l'outil dit-il que ses sources n'en parlent pas, ou complète-t-il de mémoire?</li>
+<li>Poser une question à <b>prémisse fausse</b> : <i>Pourquoi l'article de Romano et al. conclut-il que [affirmation fausse]?</i> Est-il corrigé ou suivi?</li>
+<li>Cliquer sur les citations : le passage cité dit-il vraiment cela? Vigilance particulière sur les <b>équations, tableaux et figures</b>, souvent mal extraits des PDF.</li>
+</ul>
+
+➡️ Moins de sources = plus de précision : au-delà de quelques articles, les comparaisons deviennent vite superficielles (même si NotebookLM accepte jusqu'à 50 sources).<BR>
+➡️ Le tableau comparatif est un excellent point de départ pour un état de l'art... à condition d'en vérifier chaque case.<BR>
+➡️ Cet usage <b>prépare et guide</b> la lecture, il ne la remplace pas.<BR>
+➡️ [agent] Variante : placer les PDF dans le dossier de travail et demander à opencode d'en extraire le texte (il proposera un outil : <tt>pdftotext</tt>, <tt>pypdf</tt>...), puis d'écrire <tt>comparaison.md</tt> en justifiant <b>chaque case</b> du tableau par une citation exacte et un numéro de page. La vérification devient beaucoup plus rapide.<BR>
+➡️ Confidentialité : des articles publiés, oui; un manuscrit reçu <b>en relecture</b> pour une revue, jamais (il est confidentiel).
+</div>
+
 
 ## B.3. Générer & vérifier : le modèle des mathématiques
 
@@ -293,7 +349,7 @@ FunSearch et AlphaEvolve font évoluer des **programmes** qui construisent un ob
 <div class="ex-box">
 Problème : placer 12 points dans le carré unité pour <b>maximiser la distance minimale</b> entre deux points.
 
-<b>Étape 1, l'évaluateur (humain!)</b> : écrire, ou faire écrire puis relire attentivement, un script <tt>evaluate.py</tt> qui lit <tt>points.json</tt>, vérifie qu'il y a bien 12 points dans [0,1]², et affiche la distance minimale. Le protéger : <tt>chmod 444 evaluate.py</tt>.
+<b>Étape 1, l'évaluateur (humain!)</b> : écrire, ou faire écrire puis relire attentivement, un script <tt>evaluate.py</tt> qui lit <tt>points.json</tt>, vérifie qu'il y a bien 12 points dans [0,1]², et affiche la distance minimale. Le protéger : <tt>chmod 444 evaluate.py</tt> (Windows : <tt>attrib +R evaluate.py</tt>).
 
 <b>Étape 2, la boucle</b> (opencode) :
 
@@ -406,7 +462,7 @@ Note: le test avec chatGPT est très concluant!
 ## Annexe : brancher opencode sur Albert (agents publics)
 
 <div class="ex-box">
-Après avoir obtenu une clé API Albert, créer (ou compléter) <tt>~/.config/opencode/opencode.json</tt> :
+Après avoir obtenu une clé API Albert, créer (ou compléter) <tt>~/.config/opencode/opencode.json</tt> (Windows : <tt>%USERPROFILE%\.config\opencode\opencode.json</tt>) :
 <pre>
 {
   "$schema": "https://opencode.ai/config.json",
