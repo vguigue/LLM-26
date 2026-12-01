@@ -13,7 +13,7 @@ Cette session suit la seconde partie du séminaire : on y retrouve les **trois o
 
 <BR>
 
-### Mise en place : un agent dans le terminal avec opencode
+### Mise en place : un agent dans le terminal avec opencode (installation préliminaire)
 
 Les exercices marqués **[agent]** utilisent [opencode](https://opencode.ai/), un agent open source qui sait **interroger le web, lire et écrire des fichiers, exécuter du code** et enchaîner ces actions. Les prompts fonctionnent aussi (à quelques détails près) avec Gemini CLI ou Claude Code.
 
@@ -85,7 +85,7 @@ Un LLM maximise la vraisemblance : quand il invente, **tout concorde** (thème, 
 <div class="ex-box">
 Construire une requête qui croise 3 ou 4 concepts précis, par exemple :
 <ul>
-<li> Je cherche des références sur la sélection de variables par LASSO pour des séries temporelles de comptages en écologie.</li>
+<li> Je cherche des références bibliogaphiques sur la sélection de variables par LASSO pour des séries temporelles de comptages en écologie. Peux tu me donner 10 références?</li>
 <li> [Votre version : méthode + type de données + domaine d'application + contrainte]</li>
 </ul>
 
@@ -94,7 +94,7 @@ Construire une requête qui croise 3 ou 4 concepts précis, par exemple :
 ➡️ Conserver ces références dans un fichier <tt>refs.txt</tt> : elles serviront à l'exercice 1.d.
 </div>
 
-### 1.c RAG : des sources réelles... un ciblage fragile
+### 1.c RAG : des sources réelles... mais un ciblage parfois fragile
 
 Outils : [consensus](https://consensus.app/) (compte gmail), [scopus.ai](https://www.elsevier.com/products/scopus/scopus-ai), [elicit](https://elicit.com/), [scispace](https://scispace.com/), perplexity, ou chatGPT/Claude avec recherche web activée.
 
@@ -108,7 +108,7 @@ Poser la <b>même question</b> avec <b>trois vocabulaires différents</b> pour u
 </ul>
 
 ➡️ Combien de références sont communes aux trois listes? Les résultats viennent-ils d'une seule communauté?<BR>
-➡️ Distinguer deux propriétés : (1) l'outil trouve-t-il les <b>bons articles</b>? (2) extrait-il les <b>bonnes informations</b> de ces articles? On a régulièrement la seconde sans la première.<BR>
+➡️ Distinguer deux propriétés : (1) l'outil trouve-t-il les <b>bons articles</b> Cherche-t-il dans les bonnes revues? (2) extrait-il les <b>bonnes informations</b> de ces articles? On a régulièrement la seconde sans la première.<BR>
 ➡️ La plupart des échecs du RAG sont des échecs de <b>recherche</b>, pas de génération. On isole l'extraction en 2.e (corpus choisi à la main, format NotebookLM), et on y reviendra dans la <a href="partiedoc">partie C</a>.
 </div>
 
@@ -130,9 +130,11 @@ Pour chaque référence de refs.txt, vérifie son existence via l'API Crossref (
 </ul>
 
 ➡️ Lors de nos tests, l'agent est allé jusqu'à télécharger le sommaire du volume cité pour montrer que les pages n'existaient pas... Mais il faut toujours relire : un agent peut aussi déclarer « vérifié » sans l'avoir fait. Les traces d'exécution (requêtes affichées) font foi, pas le résumé.
+
+➡️ Comparer les résultats avec un validateur formel [lien](https://tdm-factory.services.istex.fr)
 </div>
 
-### 1.e Synthèse
+### 1.e Synthèse (pour plus tard)
 
 <div class="ex-box">
 À partir de vos essais, remplir pour chaque outil (mémoire / RAG / agent) : taux d'invention observé, qualité du ciblage, possibilité de vérifier, temps et coût, signal d'alerte.
@@ -142,7 +144,7 @@ Pour chaque référence de refs.txt, vérifie son existence via l'API Crossref (
 </div>
 
 
-## B.2. Quatre problèmes bibliographiques, quatre stratégies
+## B.2. Cinq problèmes bibliographiques, cinq stratégies (et un peu moins d'outils)
 
 Plus la connaissance est **rare, récente ou personnelle**, plus il faut **chercher et vérifier** plutôt que se souvenir.
 
@@ -190,7 +192,7 @@ Lis plan.md. Pour chaque thème, interroge OpenAlex (https://api.openalex.org/wo
 </small></tt>
 
 ➡️ Relire : couverture des thèmes, DOI manquants, oublis flagrants (les références que vous attendiez y sont-elles?).<BR>
-➡️ Comparer avec le mode <i>Deep Research</i> d'un chatbot sur la même consigne : temps, coût, traçabilité.
+➡️ Eventuellement comparer avec le mode <i>Deep Research</i> d'un chatbot sur la même consigne : temps, coût, traçabilité.
 </div>
 
 ### 2.c Bibliographie projet : analyser *et* se positionner
